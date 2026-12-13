@@ -13,12 +13,12 @@ over a fresh six-hour window recorded after entries close.
 ## Strategy
 
 Confirmation over speed. The bot does not snipe coin creations; it waits
-until a young curve (at most 100 slots old) has already shown broad,
+until a young curve (at most 80 slots old) has already shown broad,
 one-sided buying:
 
 - at least 8 trades from at least 4 distinct non-creator buyers;
 - sells at most 3% of traded SOL, largest buyer at most 60% of buy flow;
-- real SOL reserve between 3 and 90 SOL;
+- real SOL reserve between 5 and 90 SOL;
 - creator bought more than 0 and at most 1 SOL, and has not sold.
 
 Tickets are capped at 0.45 SOL (the harness's 1%-of-real-reserve order
@@ -27,7 +27,7 @@ cap usually binds first), at most 5 positions open, one position per coin.
 Exits are mechanical, evaluated on the position's mark multiple
 (estimated net sell proceeds over SOL spent, fees included):
 
-- take profit at +30%, stop loss at -15%;
+- take profit at +20%, stop loss at -15%;
 - trailing stop armed at +25%, exiting on a give-back to 82% of peak;
 - stall exit after 350 slots below +2%, hard time stop at 900 slots;
 - immediate exit if the creator sells.

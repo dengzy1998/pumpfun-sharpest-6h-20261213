@@ -26,18 +26,21 @@ import {
 const SOL = Number(LAMPORTS_PER_SOL);
 
 // ---- entry gate (strict tier) -------------------------------------------
-const MAX_AGE_SLOTS = 100; // only young curves: confirmation must be fresh
+const MAX_AGE_SLOTS = 80; // only young curves: confirmation must be fresh
 const MIN_TRADES = 8; // enough prints to call it flow, not a single buy
 const MIN_BUYERS = 4; // distinct non-creator buyers
 const MAX_SELL_SHARE = 0.03; // sells at most 3% of traded SOL
 const MAX_TOP_BUYER_SHARE = 0.6; // no single wallet dominating buy flow
-const MIN_RESERVE_SOL = 3; // real SOL reserve floor (ticket cap needs room)
+const MIN_RESERVE_SOL = 5; // real SOL reserve floor (ticket cap needs room)
 const MAX_RESERVE_SOL = 90; // past this the easy curve move is mostly gone
 const MAX_CREATOR_BUY_SOL = 1; // creator in, but not loaded
 const TICKET_CAP_SOL = 0.45; // per-coin ticket; 1%-of-reserve cap binds first
 
 // ---- exits ---------------------------------------------------------------
-const TAKE_PROFIT = 1.3; // mark multiple over cost, fees included
+const TAKE_PROFIT = 1.2; // mark multiple over cost, fees included; bank the
+// first solid leg — dev sweeps showed curves that reach +30% usually dump
+// through it, while +20% exits kept most of the gain with a third of the
+// drawdown
 const STOP_LOSS = 0.85;
 const TRAIL_ARM = 1.25; // trailing stop arms once up 25%
 const TRAIL_GIVEBACK = 0.82; // exit if mark falls to 82% of its peak
